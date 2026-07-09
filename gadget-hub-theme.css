@@ -1,0 +1,336 @@
+/* Gadget Hub — light theme design system */
+@import url('gh-readable-text.css');
+
+:root {
+  --gh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gh-duration: 0.28s;
+  --gh-duration-slow: 0.55s;
+
+  /* Light banner palette */
+  --gh-blue: #4f6dff;
+  --gh-blue-bright: #6e8cff;
+  --gh-blue-glow: #b8c8ff;
+  --gh-bg-light: #f2f5fc;
+  --gh-bg-secondary: #e7ecf8;
+  --gh-white: #ffffff;
+  --gh-text-dark: #1f2430;
+  --gh-text-medium: #4b5565;
+  --gh-border-glow: #dce7ff;
+  --gh-lavender: #b9b3ff;
+
+  /* Surfaces */
+  --gh-bg-top: #f2f5fc;
+  --gh-bg-mid: #e7ecf8;
+  --gh-bg-bottom: #f2f5fc;
+  --gh-surface: #ffffff;
+  --gh-surface-soft: #f2f5fc;
+  --gh-surface-muted: #e7ecf8;
+  --gh-surface-band: rgba(255, 255, 255, 0.92);
+  --gh-surface-elevated: #ffffff;
+
+  /* Brand aliases */
+  --gh-primary: #4f6dff;
+  --gh-primary-dark: #1f2430;
+  --gh-accent: #4f6dff;
+  --gh-accent-hover: #3d5ce6;
+  --gh-accent-soft: rgba(79, 109, 255, 0.12);
+  --gh-accent-glow: rgba(184, 200, 255, 0.65);
+  --gh-highlight: #6e8cff;
+  --gh-royal: #4f6dff;
+  --gh-royal-hover: #3d5ce6;
+  --gh-sky: #6e8cff;
+  --gh-sky-soft: rgba(110, 140, 255, 0.14);
+  --gh-slate: #4b5565;
+  --gh-orange: #6e8cff;
+  --gh-orange-hover: #4f6dff;
+  --gh-gold: #4f6dff;
+  --gh-gold-dark: #3d5ce6;
+
+  /* Text */
+  --gh-text: #1f2430;
+  --gh-text-secondary: #4b5565;
+  --gh-text-muted: #6b7280;
+  --gh-text-on-light: #1f2430;
+  --gh-heading: #1f2430;
+  --gh-body: #4b5565;
+  --gh-price: #4f6dff;
+  --gh-off-white: #f2f5fc;
+
+  /* Borders & shadows */
+  --gh-border: #dce7ff;
+  --gh-border-strong: rgba(79, 109, 255, 0.35);
+  --gh-radius: 1rem;
+  --gh-radius-lg: 1.25rem;
+  --gh-radius-xl: 1.5rem;
+  --gh-radius-2xl: 1.25rem;
+  --gh-radius-pill: 9999px;
+  --gh-shadow-sm: 0 2px 8px rgba(31, 36, 48, 0.06);
+  --gh-shadow: 0 8px 28px rgba(79, 109, 255, 0.1);
+  --gh-shadow-lg: 0 20px 48px rgba(31, 36, 48, 0.1);
+  --gh-shadow-hover: 0 16px 40px rgba(79, 109, 255, 0.18);
+  --gh-transition: all var(--gh-duration) var(--gh-ease);
+  --gh-section-py: clamp(2.5rem, 5vw, 4rem);
+  --gh-section-gap: clamp(1.25rem, 2.5vw, 2rem);
+  --gh-container: 80rem;
+  --gh-px: clamp(1rem, 3vw, 2rem);
+  --gh-navbar-height: 4.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.gh-has-navbar {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--gh-body);
+  background: var(--gh-bg-bottom);
+}
+
+body.gh-page-enter {
+  animation: gh-page-enter var(--gh-duration-slow) var(--gh-ease) both;
+}
+
+@keyframes gh-page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gh-container {
+  width: 100%;
+  max-width: var(--gh-container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gh-px);
+  padding-right: var(--gh-px);
+}
+
+.gh-surface-band {
+  background: var(--gh-surface-band);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-xl);
+  box-shadow: var(--gh-shadow-sm);
+}
+
+.gh-section-eyebrow {
+  color: var(--gh-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+
+.gh-section-title {
+  color: var(--gh-heading);
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+.gh-section-lead {
+  color: var(--gh-text-muted);
+  font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 36rem;
+}
+
+.gh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: var(--gh-primary);
+  border: none;
+  border-radius: var(--gh-radius-pill);
+  box-shadow: 0 6px 22px rgba(79, 109, 255, 0.35);
+  transition: var(--gh-transition);
+  cursor: pointer;
+}
+
+.gh-btn-primary:hover {
+  background: var(--gh-accent-hover);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(79, 109, 255, 0.45);
+  color: #fff;
+}
+
+.gh-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--gh-primary);
+  text-decoration: none;
+  background: transparent;
+  border: 2px solid var(--gh-border-strong);
+  border-radius: var(--gh-radius-pill);
+  transition: var(--gh-transition);
+}
+
+.gh-btn-outline:hover {
+  border-color: var(--gh-primary);
+  color: var(--gh-primary);
+  background: var(--gh-accent-soft);
+  transform: translateY(-1px);
+}
+
+.gh-product-card {
+  background: var(--gh-surface);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-2xl);
+  box-shadow: var(--gh-shadow-sm);
+  overflow: hidden;
+  transition: var(--gh-transition);
+}
+
+@media (hover: hover) {
+  .gh-product-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--gh-shadow-hover);
+    border-color: var(--gh-border-strong);
+  }
+}
+
+.gh-interactive {
+  transition:
+    transform var(--gh-duration) var(--gh-ease),
+    box-shadow var(--gh-duration) var(--gh-ease),
+    border-color var(--gh-duration) var(--gh-ease),
+    color var(--gh-duration) var(--gh-ease),
+    background-color var(--gh-duration) var(--gh-ease),
+    opacity var(--gh-duration) var(--gh-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.gh-page-enter,
+  .gh-interactive,
+  .reveal-on-scroll {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Readable text defaults — page content only (exclude header/footer chrome) */
+body.gh-has-navbar:not(.gh-auth-page),
+body.explore-page,
+body.categories-page,
+body.products-page,
+body.contact-page,
+body.project-info-page,
+body.gh-page,
+body.coming-soon-page {
+  color: var(--gh-body);
+}
+
+body.gh-has-navbar:not(.gh-auth-page) :is(.explore-main, .contact-main, .categories-page-section, article) > section:not(.contact-cta):not(.explore-cta) :is(h1, h2, h3, h4, h5, h6),
+body.gh-has-navbar:not(.gh-auth-page) :is(.explore-main, .contact-main, .categories-page-section, article) :is(h1, h2, h3, h4, h5, h6):not(.contact-cta__title):not(.explore-cta__title):not(.categories-hero__title),
+body.gh-has-navbar:not(.gh-auth-page) .contact-main > section:not(.contact-cta) :is(h1, h2, h3, h4, h5, h6),
+body.explore-page .explore-main :is(h1, h2, h3, h4, h5, h6),
+body.categories-page :is(main, section:not(.categories-hero), article) :is(h1, h2, h3, h4, h5, h6),
+body.products-page :is(main, section, article) :is(h1, h2, h3, h4, h5, h6),
+body.contact-page .contact-main > section:not(.contact-cta) :is(h1, h2, h3, h4, h5, h6),
+body.contact-page .contact-intro :is(h1, h2, h3, h4, h5, h6),
+body.project-info-page :is(main, section, article) :is(h1, h2, h3, h4, h5, h6),
+body.coming-soon-page :is(main, section, article) :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--gh-heading);
+}
+
+body.gh-has-navbar:not(.gh-auth-page) :is(main, section, article, .explore-main, .explore-page__main, .contact-main) a:not(.gh-btn-primary):not(.gh-btn-outline):not([class*="btn"]):not([class*="cta"]),
+body.explore-page :is(main, section, article, .explore-main, .explore-page__main) a:not(.gh-btn-primary):not(.gh-btn-outline):not([class*="btn"]):not([class*="cta"]),
+body.categories-page :is(main, section, article) a:not(.gh-btn-primary):not(.gh-btn-outline):not([class*="btn"]):not([class*="cta"]) {
+  color: var(--gh-primary);
+}
+
+body.gh-has-navbar:not(.gh-auth-page) :is(main, section, article, .explore-main, .explore-page__main, .contact-main) a:not(.gh-btn-primary):not(.gh-btn-outline):hover,
+body.explore-page :is(main, section, article, .explore-main, .explore-page__main) a:not(.gh-btn-primary):not(.gh-btn-outline):hover,
+body.categories-page :is(main, section, article) a:not(.gh-btn-primary):not(.gh-btn-outline):hover {
+  color: var(--gh-highlight);
+}
+
+body.products-page.text-gray-900,
+body.products-page.text-gray-800,
+body.products-page .text-gray-900,
+body.products-page .text-gray-800 {
+  color: var(--gh-heading) !important;
+}
+
+body.products-page .text-gray-700 {
+  color: var(--gh-body) !important;
+}
+
+body.products-page .text-gray-600,
+body.products-page .text-gray-500 {
+  color: var(--gh-text-muted) !important;
+}
+
+.gh-auth-card {
+  color: var(--gh-text-on-light);
+}
+
+.gh-auth-card__title,
+.gh-auth-card label,
+.gh-auth-card p,
+.gh-auth-card span:not(.gh-auth-btn *):not(.gh-auth-pw-toggle *) {
+  color: var(--gh-text-on-light);
+}
+
+.gh-auth-card__subtitle,
+.gh-auth-card .gh-auth-footer,
+.gh-auth-card .gh-auth-check label {
+  color: var(--gh-text-muted);
+}
+
+.gh-auth-card .gh-auth-input {
+  color: var(--gh-text-on-light);
+  background: var(--gh-bg-light);
+  border-color: var(--gh-border);
+}
+
+.gh-auth-card a:not(.gh-auth-btn) {
+  color: var(--gh-primary);
+}
+
+.gh-auth-btn--primary,
+.gh-auth-btn--primary:hover {
+  color: #fff !important;
+}
+
+.gh-auth-btn--google,
+.gh-auth-btn--google:hover,
+.gh-auth-btn--google .gh-auth-btn__label {
+  color: #1f2430 !important;
+  -webkit-text-fill-color: #1f2430 !important;
+}
+
+body.gh-auth-page button.gh-auth-btn--google,
+body.gh-auth-page button.gh-auth-btn--google:hover {
+  color: #1f2430 !important;
+  -webkit-text-fill-color: #1f2430 !important;
+}

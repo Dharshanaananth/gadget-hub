@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Product — Gadget Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="../css/navbar.css?v=gh-logo-v3" rel="stylesheet"/>
+<link href="../css/footer.css?v=gh-logo-v3" rel="stylesheet"/>
+<link href="../css/ecommerce.css" rel="stylesheet"/>
+<link href="../css/gh-motion.css" rel="stylesheet"/>
+<script src="../js/store.js"></script>
+<script src="../js/auth-guard.js"></script>
+</head>
+<body class="gh-has-navbar">
+<div id="gh-navbar-mount"></div>
+<main class="ec-page">
+  <div class="ec-page__inner">
+    <nav class="ec-breadcrumb" aria-label="Breadcrumb">
+      <a href="./home.html">Home</a> / <span id="pdp-crumb">Product</span>
+    </nav>
+    <div id="pdp-root"></div>
+  </div>
+</main>
+<div id="gh-footer-mount"></div>
+<script defer src="../js/navbar.js?v=navbar-fix-v3"></script>
+<script defer src="../js/footer.js"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(window.location.search).get('id');
+  var root = document.getElementById('pdp-root');
+  var product = Store.getProduct(id);
+  if (!product) {
+    root.innerHTML = '<div class="ec-empty-state"><h2 class="ec-empty__title">Product not found</h2><a class="ec-btn ec-btn--primary" href="./home.html">Back to shop</a></div>';
+    return;
+  }
+  document.title = product.name + ' — Gadget Hub';
+  document.getElementById('pdp-crumb').textContent = product.name;
+  var specs = product.specs.map(function (s) {
+    return '<tr><td>' + s.label + '</td><td>' + s.value + '</td></tr>';
+  }).join('');
+  root.innerHTML = [
+    '<article class="ec-pdp reveal-on-scroll">',
+    '  <div class="ec-pdp-gallery">',
+    '    <div class="ec-pdp-main-img-wrap"><img class="ec-pdp-main-img" src="' + product.image + '" alt="' + product.name + '"/></div>',
+    '  </div>',
+    '  <div class="ec-pdp-info">',
+    product.badge ? '<span class="ec-pdp-badge">' + product.badge + '</span>' : '',
+    '    <p class="ec-pdp-brand">' + product.brand + '</p>',
+    '    <h1 class="ec-pdp-name">' + product.name + '</h1>',
+    '    <div class="ec-pdp-rating"><span class="ec-pdp-stars">★★★★★</span> <span class="ec-pdp-review-count">(' + product.reviewCount + ' reviews)</span></div>',
+    '    <div class="ec-pdp-pricing"><span class="ec-pdp-price">' + Store.formatPrice(product.price) + '</span>',
+    product.mrp ? '<span class="ec-pdp-mrp">' + Store.formatPrice(product.mrp) + '</span>' : '',
+    product.discount ? '<span class="ec-pdp-discount">' + product.discount + '% off</span>' : '',
+    '    </div>',
+    '    <p class="ec-pdp-stock ec-pdp-stock--in">In stock</p>',
+    product.delivery ? '<p class="ec-pdp-delivery">' + product.delivery + '</p>' : '',
+    '    <p class="ec-pdp-desc">' + product.description + '</p>',
+    '    <div class="ec-pdp-actions">',
+    '      <button type="button" class="ec-btn ec-btn--primary" id="pdp-add-cart">Add to Cart</button>',
+    '      <button type="button" class="ec-btn ec-btn--outline" id="pdp-wishlist">Add to Wishlist</button>',
+  '    </div>',
+    '    <table class="ec-pdp-specs"><tbody>' + specs + '</tbody></table>',
+    '  </div>',
+    '</article>'
+  ].join('');
+  document.getElementById('pdp-add-cart').addEventListener('click', function () {
+    Store.cart.add(product.id, 1);
+    Store.toast.show('Added to cart', 'success');
+  });
+  document.getElementById('pdp-wishlist').addEventListener('click', function () {
+    Store.wishlist.toggle(product.id);
+    Store.toast.show('Wishlist updated', 'success');
+  });
+})();
+</script>
+<script defer src="../js/gh-motion.js"></script>
+</body>
+</html>

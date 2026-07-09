@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('gadget-hub-theme.css');
+
+.coming-soon-page {
+  font-family: 'Inter', sans-serif;
+  background: #f2f5fc;
+  color: var(--gh-heading);
+  min-height: 100vh;
+}
+
+.coming-soon-main {
+  min-height: calc(100vh - var(--gh-navbar-height, 7.5rem));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+
+.coming-soon-hero {
+  position: relative;
+  max-width: 42rem;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, #ffffff 0%, #e7ecf8 55%, #f2f5fc 100%);
+  border: 1px solid var(--gh-border-glow);
+  box-shadow: var(--gh-shadow-lg);
+  overflow: hidden;
+}
+
+.coming-soon-hero__glow {
+  position: absolute;
+  inset: -40% auto auto 50%;
+  width: 120%;
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(184, 200, 255, 0.55) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.coming-soon-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.coming-soon-hero__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4f6dff;
+  margin-bottom: 1rem;
+}
+
+.coming-soon-hero__title {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #1f2430 0%, #4f6dff 55%, #6e8cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.coming-soon-hero__text {
+  color: var(--gh-text-medium);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.coming-soon-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.coming-soon-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.coming-soon-hero__btn--primary {
+  background: linear-gradient(135deg, #6e8cff, #4f6dff);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(79, 109, 255, 0.35);
+}
+
+.coming-soon-hero__btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(79, 109, 255, 0.45);
+}
+
+.coming-soon-hero__btn--ghost {
+  border: 1px solid var(--gh-border-strong);
+  color: var(--gh-heading);
+  background: #ffffff;
+}
+
+.coming-soon-hero__btn--ghost:hover {
+  background: var(--gh-bg-secondary);
+  transform: translateY(-2px);
+}

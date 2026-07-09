@@ -1,0 +1,200 @@
+/* Targeted fixes — headings/prices that used --gh-primary-dark on dark UI */
+
+.explore-cards__heading,
+.explore-services__title,
+.gh-section-title,
+.categories-cta__title,
+.categories-cta__note a,
+.project-info__title,
+.project-info__card h3,
+.contact-page__title,
+.ec-page-title,
+.ec-empty__title,
+.ec-pdp-title,
+.ec-cart-title,
+.ec-wl-title,
+.ec-summary-card__title {
+  color: var(--gh-heading) !important;
+}
+
+.ec-cart-cell--subtotal,
+.ec-summary-row--total,
+.ec-wl-card__price,
+.ec-pdp-price,
+.gh-stats__value {
+  color: var(--gh-price) !important;
+}
+
+.categories-cta__text,
+.categories-cta__note {
+  color: var(--gh-text-muted) !important;
+}
+
+.categories-cta__note a {
+  color: var(--gh-sky) !important;
+}
+
+.explore-highlight-card {
+  background: var(--gh-surface-soft) !important;
+  border-color: var(--gh-border) !important;
+}
+
+.explore-highlight-card:nth-child(1),
+.explore-highlight-card:nth-child(2),
+.explore-highlight-card:nth-child(3),
+.explore-highlight-card:nth-child(4) {
+  background: var(--gh-bg-secondary) !important;
+  border-color: var(--gh-border) !important;
+}
+
+.explore-highlight-card__title {
+  color: var(--gh-heading) !important;
+}
+
+.explore-card__rating {
+  color: var(--gh-text-on-light) !important;
+}
+
+.explore-know-more-btn {
+  color: var(--gh-text-on-light) !important;
+}
+
+.smartphones-hero__title,
+.products-hero__title {
+  color: var(--gh-text-on-light) !important;
+}
+
+.ec-breadcrumb,
+.ec-breadcrumb a {
+  color: var(--gh-text-muted) !important;
+}
+
+.ec-breadcrumb a:hover {
+  color: var(--gh-sky) !important;
+}
+
+.gh-footer__link-list a:hover {
+  color: #ffffff;
+}
+
+/* Dark chrome — header/footer text must stay light */
+body .gh-navbar,
+body .gh-navbar .gh-navbar__link,
+body .gh-navbar .gh-nav-dropdown__trigger,
+body .gh-navbar .gh-nav-dropdown__label {
+  color: #c7d6ff !important;
+}
+
+body .gh-navbar .gh-navbar__categories-btn,
+body .gh-navbar .gh-categories-dropdown__trigger,
+body .gh-navbar .gh-categories-dropdown__label {
+  color: #ffffff !important;
+}
+
+body .gh-navbar .gh-navbar__icon-btn {
+  color: #a5b8ff !important;
+}
+
+body .gh-navbar .gh-navbar__link:hover,
+body .gh-navbar .gh-navbar__link:focus-visible,
+body .gh-navbar .gh-navbar__link.is-active,
+body .gh-navbar .gh-nav-dropdown__trigger:hover,
+body .gh-navbar .gh-nav-dropdown__trigger:focus-visible,
+body .gh-navbar .gh-navbar__icon-btn:hover,
+body .gh-navbar .gh-navbar__icon-btn:focus-visible {
+  color: #ffffff !important;
+}
+
+body .gh-navbar .gh-navbar__login {
+  color: #ffffff !important;
+}
+
+body .gh-footer,
+body .gh-footer p,
+body .gh-footer li,
+body .gh-footer span,
+body .gh-footer .gh-footer__heading,
+body .gh-footer .gh-footer__quote {
+  color: #ffffff !important;
+}
+
+body .gh-footer .gh-footer__tagline,
+body .gh-footer .gh-footer__contact-note,
+body .gh-footer .gh-footer__link-list a {
+  color: #f1f5f9 !important;
+}
+
+body .gh-footer .gh-footer__copyright {
+  color: #cbd5e1 !important;
+}
+
+body .gh-footer .gh-footer__email,
+body .gh-footer .gh-footer__email span {
+  color: #ffffff !important;
+}
+
+body .gh-footer .gh-footer__link-list a:hover {
+  color: #ffffff !important;
+}
+
+/* Hero + dark-surface sections — force high-contrast light text */
+body #explore-hero-root .explore-hero-banner__title,
+body #explore-hero-root .explore-hero-banner__title-accent,
+body #explore-hero-root .explore-hero-banner__subtitle,
+body #explore-hero-root .explore-hero-banner__badge,
+body .explore-hero-banner .explore-hero-banner__title,
+body .explore-hero-banner .explore-hero-banner__title-accent,
+body .explore-hero-banner .explore-hero-banner__subtitle,
+body .explore-hero-banner .explore-hero-banner__badge {
+  color: #ffffff !important;
+}
+
+body #explore-hero-root .explore-hero-banner__title-accent,
+body .explore-hero-banner .explore-hero-banner__title-accent {
+  color: #c7d6ff !important;
+}
+
+body .categories-hero .categories-hero__title {
+  color: #ffffff !important;
+}
+
+body .categories-hero .categories-hero__subtitle {
+  color: rgba(248, 250, 252, 0.95) !important;
+}
+
+body .explore-cta .explore-cta__title,
+body .explore-cta .explore-cta__badge {
+  color: #ffffff !important;
+}
+
+body .contact-cta .contact-cta__title,
+body.contact-page .contact-cta .contact-cta__title {
+  color: #ffffff !important;
+}
+
+body .contact-cta .contact-cta__text,
+body.contact-page .contact-cta .contact-cta__text {
+  color: #c7d6ff !important;
+}
+
+/* Dropdown menus — readable labels on light panels */
+body .gh-navbar .gh-nav-dropdown__item,
+body .gh-navbar .gh-nav-dropdown__product-title {
+  color: #1f2430 !important;
+}
+
+body .gh-navbar .gh-nav-dropdown__product-desc {
+  color: #4b5565 !important;
+}
+
+body .gh-navbar .gh-nav-dropdown__item:hover,
+body .gh-navbar .gh-nav-dropdown__item:focus-visible,
+body .gh-navbar .gh-nav-dropdown__item.is-active,
+body .gh-navbar .gh-nav-dropdown__product:hover .gh-nav-dropdown__product-title,
+body .gh-navbar .gh-nav-dropdown__product:focus-visible .gh-nav-dropdown__product-title {
+  color: #4f6dff !important;
+}
+
+.gh-brand-card__logo {
+  color: var(--gh-body);
+}

@@ -1,0 +1,1080 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('gadget-hub-theme.css');
+
+:root {
+  --gh-brand-orange: var(--gh-orange);
+  --gh-brand-orange-hover: var(--gh-orange-hover);
+  --gh-navbar-height: 4rem;
+  --gh-nav-bg: #0f172a;
+  --gh-nav-bg-glass: rgba(15, 23, 42, 0.97);
+  --gh-nav-text: #c7d6ff;
+  --gh-nav-text-muted: #a5b8ff;
+  --gh-nav-text-hover: #ffffff;
+  --gh-nav-text-active: #ffffff;
+  --gh-nav-glass: rgba(15, 23, 42, 0.97);
+  --gh-nav-glass-strong: rgba(15, 23, 42, 0.99);
+  --gh-nav-blur: 20px;
+  --gh-nav-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 8px 32px rgba(15, 23, 42, 0.35);
+  --gh-dropdown-shadow: 0 4px 6px rgba(15, 39, 68, 0.04), 0 18px 40px rgba(15, 39, 68, 0.12);
+  --gh-dropdown-radius: 0.875rem;
+  --gh-nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gh-nav-duration: 0.22s;
+}
+
+body.gh-has-navbar {
+  padding-top: var(--gh-navbar-height);
+}
+
+.sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.gh-navbar {
+  background: var(--gh-nav-bg-glass);
+  backdrop-filter: blur(var(--gh-nav-blur)) saturate(1.35);
+  -webkit-backdrop-filter: blur(var(--gh-nav-blur)) saturate(1.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--gh-nav-text);
+  transition: background var(--gh-nav-duration) var(--gh-nav-ease), box-shadow var(--gh-nav-duration) var(--gh-nav-ease);
+  box-shadow: var(--gh-nav-shadow);
+  font-family: 'Inter', sans-serif;
+  isolation: isolate;
+  left: 0;
+  overflow: visible;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 1000;
+}
+
+.gh-navbar__inner {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 0.45rem clamp(0.85rem, 2.5vw, 1.25rem);
+}
+
+.gh-navbar__main {
+  align-items: center;
+  display: grid;
+  gap: 0.5rem 0.75rem;
+  grid-template-columns: auto auto 1fr auto;
+  position: relative;
+  z-index: 5;
+}
+
+.gh-navbar__brand {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.625rem;
+  text-decoration: none;
+}
+
+.gh-navbar__logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.gh-navbar__logo {
+  display: block;
+  flex-shrink: 0;
+  height: 3.25rem;
+  width: 3.25rem;
+  max-width: 3.25rem;
+  padding: 0;
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
+  border-radius: 0.5rem;
+}
+
+.gh-navbar,
+.gh-navbar .gh-navbar__link,
+.gh-navbar .gh-nav-dropdown__trigger,
+.gh-navbar .gh-nav-dropdown__label,
+.gh-navbar .gh-categories-dropdown__label {
+  color: var(--gh-nav-text);
+}
+
+.gh-navbar--no-search .gh-navbar__search {
+  display: none;
+}
+
+.gh-navbar--no-search .gh-navbar__categories-slot {
+  flex: 0 0 auto;
+}
+
+.gh-navbar--no-login .gh-navbar__login {
+  display: none;
+}
+
+.gh-navbar--no-sub .gh-navbar__categories-slot {
+  display: none;
+}
+
+.gh-navbar__mobile-toggle {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: none;
+  flex-direction: column;
+  gap: 0.3rem;
+  grid-column: 4;
+  justify-self: end;
+  padding: 0.25rem;
+}
+
+.gh-navbar__mobile-toggle-bar {
+  background: #ffffff;
+  border-radius: 999px;
+  display: block;
+  height: 2px;
+  width: 1.25rem;
+}
+
+.gh-navbar__categories-slot {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  grid-column: 2;
+  position: relative;
+  z-index: 6;
+}
+
+.gh-navbar__panel {
+  align-items: center;
+  display: flex;
+  gap: 0.65rem 1rem;
+  grid-column: 3;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: visible;
+}
+
+.gh-navbar__nav {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 0.2rem;
+  justify-content: center;
+  min-width: 0;
+  overflow: visible;
+}
+
+.gh-navbar__link {
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--gh-nav-text);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25rem;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  transition:
+    color var(--gh-nav-duration) var(--gh-nav-ease),
+    background-color var(--gh-nav-duration) var(--gh-nav-ease),
+    box-shadow var(--gh-nav-duration) var(--gh-nav-ease);
+}
+
+.gh-navbar__link:hover,
+.gh-navbar__link:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--gh-nav-text-hover);
+  transform: translateY(-1px);
+}
+
+.gh-navbar__link.is-active {
+  background: rgba(110, 140, 255, 0.28);
+  color: var(--gh-nav-text-active);
+  font-weight: 700;
+}
+
+.gh-navbar__utilities {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.2rem 0.35rem;
+  margin-left: 0;
+}
+
+.gh-navbar__icon-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: var(--gh-nav-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.45rem;
+  text-decoration: none;
+  transition:
+    color var(--gh-nav-duration) var(--gh-nav-ease),
+    background-color var(--gh-nav-duration) var(--gh-nav-ease),
+    transform var(--gh-nav-duration) var(--gh-nav-ease);
+  line-height: 0;
+}
+
+.gh-navbar__icon-btn:hover,
+.gh-navbar__icon-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--gh-nav-text-hover);
+  transform: scale(1.04);
+}
+
+.gh-navbar__icon-btn svg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.gh-navbar__icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.gh-navbar__badge {
+  position: absolute;
+  top: -0.32rem;
+  right: -0.34rem;
+  z-index: 2;
+  background: #e11d48;
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 0.2rem;
+  border: 1.5px solid #fff;
+  pointer-events: none;
+}
+
+/* —— Nav dropdowns (Products + shared flyout) —— */
+.gh-nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gh-nav-dropdown--products.is-open,
+.gh-nav-dropdown--products:focus-within {
+  z-index: 1300;
+}
+
+.gh-nav-dropdown--products.is-open .gh-nav-dropdown__flyout,
+.gh-nav-dropdown--products:focus-within .gh-nav-dropdown__flyout {
+  z-index: 1301;
+}
+
+.gh-nav-dropdown__menu,
+.gh-categories-dropdown__menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gh-nav-dropdown__menu li,
+.gh-categories-dropdown__menu li {
+  margin: 0;
+}
+
+.gh-nav-dropdown__trigger {
+  align-items: center;
+  border: 1px solid transparent;
+  display: inline-flex;
+  gap: 0.4rem;
+  outline: none;
+  white-space: nowrap;
+}
+
+.gh-nav-dropdown__trigger:focus-visible {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.28);
+}
+
+.gh-nav-dropdown__label {
+  line-height: 1.25rem;
+}
+
+.gh-nav-dropdown__chevron {
+  flex-shrink: 0;
+  height: 0.75rem;
+  opacity: 0.85;
+  width: 0.75rem;
+  color: currentColor;
+  transition: transform var(--gh-nav-duration) var(--gh-nav-ease), opacity var(--gh-nav-duration) var(--gh-nav-ease);
+}
+
+.gh-nav-dropdown--products.is-open .gh-nav-dropdown__chevron,
+.gh-nav-dropdown--products:hover .gh-nav-dropdown__chevron,
+.gh-nav-dropdown--products:focus-within .gh-nav-dropdown__chevron {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+.gh-nav-dropdown__flyout {
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 100%;
+  z-index: 1200;
+}
+
+.gh-nav-dropdown__flyout::before {
+  content: "";
+  height: 0.4rem;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gh-nav-dropdown:not(.gh-categories-dropdown):not(.select-menu) .gh-nav-dropdown__menu {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--gh-dropdown-radius);
+  box-shadow: var(--gh-dropdown-shadow);
+  left: 0;
+  margin: 0.4rem 0 0;
+  min-width: 15rem;
+  opacity: 0;
+  padding: 0.4rem;
+  position: relative;
+  top: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  transition:
+    opacity var(--gh-nav-duration) var(--gh-nav-ease),
+    transform var(--gh-nav-duration) var(--gh-nav-ease),
+    visibility var(--gh-nav-duration) var(--gh-nav-ease);
+  visibility: hidden;
+  width: 15rem;
+}
+
+.gh-nav-dropdown--products.is-open .gh-nav-dropdown__flyout,
+.gh-nav-dropdown--products:hover .gh-nav-dropdown__flyout,
+.gh-nav-dropdown--products:focus-within .gh-nav-dropdown__flyout {
+  pointer-events: auto;
+  display: block;
+}
+
+.gh-nav-dropdown--products.is-open .gh-nav-dropdown__menu,
+.gh-nav-dropdown--products:hover .gh-nav-dropdown__menu,
+.gh-nav-dropdown--products:focus-within .gh-nav-dropdown__menu,
+.gh-nav-dropdown__flyout.gh-nav-flyout--fixed.is-open .gh-nav-dropdown__menu,
+.gh-nav-dropdown__flyout.gh-products-flyout--fixed.is-open .gh-nav-dropdown__menu {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+  background: #ffffff !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28) !important;
+  border: 1px solid rgba(79, 109, 255, 0.2) !important;
+}
+
+.gh-nav-dropdown__flyout.gh-nav-flyout--fixed,
+.gh-nav-dropdown__flyout.gh-products-flyout--fixed {
+  pointer-events: auto;
+}
+
+.gh-nav-dropdown__flyout.gh-nav-flyout--fixed.is-open,
+.gh-nav-dropdown__flyout.gh-products-flyout--fixed.is-open {
+  display: block;
+}
+
+.gh-nav-dropdown--products.is-open .gh-nav-dropdown__trigger,
+.gh-nav-dropdown--products:hover .gh-nav-dropdown__trigger,
+.gh-nav-dropdown--products:focus-within .gh-nav-dropdown__trigger {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px rgba(199, 214, 255, 0.2);
+  color: var(--gh-nav-text-hover);
+}
+
+.gh-nav-dropdown__item {
+  border-radius: 0.5rem;
+  color: var(--gh-text);
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 0.55rem 0.8rem;
+  text-decoration: none;
+  transition:
+    background-color var(--gh-nav-duration) var(--gh-nav-ease),
+    color var(--gh-nav-duration) var(--gh-nav-ease),
+    transform var(--gh-nav-duration) var(--gh-nav-ease);
+}
+
+.gh-nav-dropdown__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.gh-nav-dropdown__menu--products {
+  min-width: 17.5rem;
+  width: 17.5rem;
+  padding: 0.5rem;
+  gap: 0.35rem;
+}
+
+.gh-nav-dropdown--products .gh-nav-dropdown__menu {
+  min-width: 17.5rem;
+  width: 17.5rem;
+}
+
+.gh-nav-dropdown__product {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: 0.65rem;
+  text-decoration: none;
+  color: var(--gh-text);
+  transition:
+    background-color var(--gh-nav-duration) var(--gh-nav-ease),
+    box-shadow var(--gh-nav-duration) var(--gh-nav-ease);
+}
+
+.gh-nav-dropdown__product:hover,
+.gh-nav-dropdown__product:focus-visible {
+  background: rgba(79, 109, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(79, 109, 255, 0.22);
+  outline: none;
+}
+
+.gh-nav-dropdown__product.is-active,
+.gh-nav-dropdown__product[aria-current="page"] {
+  background: rgba(79, 109, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(79, 109, 255, 0.3);
+}
+
+.gh-nav-dropdown__product.is-active .gh-nav-dropdown__product-title,
+.gh-nav-dropdown__product[aria-current="page"] .gh-nav-dropdown__product-title {
+  color: #4f6dff;
+}
+
+.gh-nav-dropdown__product-thumb {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, #f2f5fc 0%, #e7ecf8 100%);
+  overflow: hidden;
+}
+
+.gh-nav-dropdown__product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.2rem;
+}
+
+.gh-nav-dropdown__product-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.gh-nav-dropdown--products .gh-nav-dropdown__product-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1f2430 !important;
+  line-height: 1.25;
+}
+
+.gh-nav-dropdown--products .gh-nav-dropdown__product-desc {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #4b5565 !important;
+  line-height: 1.35;
+}
+
+.gh-nav-dropdown__product-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--gh-heading);
+  line-height: 1.25;
+}
+
+.gh-nav-dropdown__product-desc {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gh-text-secondary);
+  line-height: 1.35;
+}
+
+.gh-categories-dropdown__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.gh-nav-dropdown__item:hover,
+.gh-nav-dropdown__item:focus-visible,
+.gh-nav-dropdown__item.is-active {
+  background: rgba(37, 99, 235, 0.09);
+  color: var(--gh-primary);
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-nav-dropdown__menu,
+  .gh-nav-dropdown__item,
+  .gh-navbar__link,
+  .gh-navbar__icon-btn {
+    transition-duration: 0.01ms;
+  }
+
+  .gh-nav-dropdown:not(.gh-categories-dropdown) .gh-nav-dropdown__menu {
+    transform: none;
+  }
+}
+
+.gh-navbar__categories-btn {
+  align-items: center;
+  background: var(--gh-primary) !important;
+  border: 0 !important;
+  border-radius: var(--gh-radius-pill);
+  box-shadow: 0 4px 14px rgba(26, 74, 140, 0.28);
+  color: #ffffff !important;
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  line-height: 1.2;
+  padding: 0.45rem 0.85rem;
+  text-decoration: none;
+  transition: var(--gh-transition);
+  white-space: nowrap;
+}
+
+.gh-navbar__categories-btn:hover,
+.gh-navbar__categories-btn:focus-visible {
+  background: var(--gh-primary-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.gh-navbar__categories-icon {
+  color: #fff;
+  height: 1rem;
+  width: 1rem;
+}
+
+/* —— All Categories dropdown (sub bar) —— */
+.gh-categories-dropdown {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gh-categories-dropdown__trigger {
+  justify-content: flex-start;
+  color: #fff;
+}
+
+.gh-categories-dropdown__trigger .gh-categories-dropdown__chevron {
+  color: #fff;
+}
+
+.gh-categories-dropdown__trigger:hover,
+.gh-categories-dropdown__trigger:focus-visible,
+.gh-categories-dropdown__trigger.is-active {
+  color: #fff;
+}
+
+.gh-categories-dropdown__label {
+  line-height: 1.25rem;
+}
+
+.gh-categories-dropdown__chevron {
+  flex-shrink: 0;
+  height: 0.625rem;
+  margin-left: 0.375rem;
+  width: 0.625rem;
+  transition: transform 0.2s ease;
+}
+
+.gh-categories-dropdown:hover .gh-categories-dropdown__chevron,
+.gh-categories-dropdown.is-open .gh-categories-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.gh-categories-dropdown .gh-nav-dropdown__flyout {
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 100%;
+  z-index: 1300;
+}
+
+@media (min-width: 1024px) {
+  .gh-categories-dropdown:not(:hover):not(.is-open):not(:focus-within) .gh-nav-dropdown__flyout:not(.gh-nav-flyout--fixed) {
+    display: none;
+  }
+}
+
+.gh-nav-dropdown__flyout.gh-nav-flyout--fixed,
+.gh-nav-dropdown__flyout.gh-products-flyout--fixed {
+  pointer-events: auto;
+}
+
+.gh-nav-dropdown__flyout.gh-nav-flyout--fixed.is-open .gh-nav-dropdown__menu,
+.gh-nav-dropdown__flyout.gh-products-flyout--fixed.is-open .gh-nav-dropdown__menu,
+.gh-categories-dropdown.is-open .gh-nav-dropdown__flyout.gh-nav-flyout--fixed .gh-categories-dropdown__menu,
+.gh-categories-dropdown.is-open .gh-nav-dropdown__flyout.gh-nav-flyout--fixed .gh-nav-dropdown__menu--products {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+  background: #ffffff !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28) !important;
+  border: 1px solid rgba(79, 109, 255, 0.2) !important;
+}
+
+.gh-categories-dropdown:not(.select-menu) .gh-categories-dropdown__menu,
+.gh-categories-dropdown:not(.select-menu) .gh-nav-dropdown__menu--products {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--gh-dropdown-radius);
+  box-shadow: var(--gh-dropdown-shadow);
+  left: 0;
+  margin: 0.4rem 0 0;
+  min-width: 17.5rem;
+  opacity: 0;
+  padding: 0.5rem;
+  position: relative;
+  top: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  transition:
+    opacity var(--gh-nav-duration) var(--gh-nav-ease),
+    transform var(--gh-nav-duration) var(--gh-nav-ease),
+    visibility var(--gh-nav-duration) var(--gh-nav-ease);
+  visibility: hidden;
+  width: 17.5rem;
+  gap: 0.35rem;
+}
+
+.gh-categories-dropdown:hover .gh-nav-dropdown__flyout,
+.gh-categories-dropdown.is-open .gh-nav-dropdown__flyout,
+.gh-categories-dropdown:focus-within .gh-nav-dropdown__flyout {
+  pointer-events: auto;
+}
+
+.gh-categories-dropdown:not(.select-menu):hover .gh-categories-dropdown__menu,
+.gh-categories-dropdown:not(.select-menu).is-open .gh-categories-dropdown__menu,
+.gh-categories-dropdown:not(.select-menu):focus-within .gh-categories-dropdown__menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+.gh-categories-dropdown__trigger.is-active {
+  color: #fff;
+}
+
+.gh-navbar__search {
+  align-items: center;
+  border: 1px solid var(--gh-border);
+  border-radius: 0.375rem;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.gh-navbar__search-input {
+  background: transparent;
+  border: 0;
+  color: var(--gh-text);
+  flex: 1;
+  font-size: 0.875rem;
+  min-width: 0;
+  outline: none;
+  padding: 0.5rem 2.5rem 0.5rem 0.875rem;
+}
+
+.gh-navbar__search-input::placeholder {
+  color: #9ca3af;
+}
+
+.gh-navbar__search-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #6b7280;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.375rem 0.625rem;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gh-navbar__search-btn svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.gh-navbar__login {
+  background: transparent;
+  border: 1.5px solid rgba(199, 214, 255, 0.45);
+  border-radius: var(--gh-radius-pill);
+  color: var(--gh-nav-text-hover);
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-left: 0.15rem;
+  padding: 0.4rem 0.85rem;
+  text-decoration: none;
+  transition: var(--gh-transition);
+  white-space: nowrap;
+}
+
+.gh-navbar__login:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (min-width: 1024px) {
+  .gh-navbar__inner {
+    padding: 0.5rem 1rem;
+  }
+
+  .gh-navbar__main {
+    gap: 0.65rem 1rem;
+    grid-template-columns: auto auto 1fr auto;
+  }
+
+  .gh-navbar__logo {
+    height: 3.5rem;
+    width: 3.5rem;
+    max-width: 3.5rem;
+  }
+
+  .gh-navbar__categories-btn {
+    font-size: 0.8125rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .gh-navbar__login {
+    font-size: 0.8125rem;
+    padding: 0.42rem 1rem;
+  }
+
+  .gh-navbar__panel {
+    gap: 0.75rem 1.25rem;
+  }
+
+  .gh-navbar__link {
+    font-size: 0.875rem;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .gh-nav-dropdown--products:not(:hover):not(.is-open):not(:focus-within) .gh-nav-dropdown__flyout:not(.gh-nav-flyout--fixed) {
+    display: none;
+  }
+
+  .gh-nav-dropdown--products .gh-nav-dropdown__flyout {
+    left: 0;
+    right: auto;
+  }
+
+  .gh-nav-dropdown--products.is-open .gh-nav-dropdown__flyout,
+  .gh-nav-dropdown--products.is-open .gh-nav-dropdown__flyout.gh-nav-flyout--fixed,
+  .gh-nav-dropdown--products.is-open .gh-nav-dropdown__flyout.gh-products-flyout--fixed {
+    z-index: 2000;
+  }
+
+  .gh-nav-dropdown--products.is-open .gh-nav-dropdown__menu,
+  .gh-nav-dropdown--products:hover .gh-nav-dropdown__menu,
+  .gh-nav-dropdown--products:focus-within .gh-nav-dropdown__menu {
+    min-width: 17.5rem;
+    width: 17.5rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .gh-navbar__mobile-toggle {
+    display: inline-flex;
+  }
+
+  .gh-navbar__main {
+    grid-template-columns: auto 1fr auto;
+    position: relative;
+  }
+
+  .gh-navbar__brand {
+    grid-column: 1;
+  }
+
+  .gh-navbar__categories-slot {
+    grid-column: 2;
+    justify-self: stretch;
+    min-width: 0;
+  }
+
+  .gh-navbar__mobile-toggle {
+    grid-column: 3;
+  }
+
+  .gh-navbar__panel {
+    background: var(--gh-nav-bg);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1rem;
+    box-shadow: var(--gh-dropdown-shadow);
+    flex: none;
+    flex-direction: column;
+    gap: 1rem;
+    grid-column: 1 / -1;
+    left: 0;
+    max-height: calc(100vh - var(--gh-navbar-height, 4rem) - 1rem);
+    opacity: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 1rem;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    transform: translateY(0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    visibility: hidden;
+    z-index: 1100;
+  }
+
+  .gh-navbar.is-mobile-open .gh-navbar__panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .gh-navbar__nav {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .gh-navbar__utilities {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .gh-navbar__utilities .gh-navbar__login {
+    flex: 1 1 auto;
+    min-width: 6.5rem;
+    text-align: center;
+  }
+
+  .gh-nav-dropdown--products {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .gh-nav-dropdown__flyout {
+    display: none;
+    left: auto;
+    position: static;
+    top: auto;
+    width: 100%;
+  }
+
+  .gh-nav-dropdown--products.is-open .gh-nav-dropdown__flyout,
+  .gh-categories-dropdown.is-open .gh-nav-dropdown__flyout {
+    display: block;
+    pointer-events: auto;
+  }
+
+  .gh-nav-dropdown:not(.gh-categories-dropdown):not(.select-menu).is-open .gh-nav-dropdown__menu,
+  .gh-categories-dropdown:not(.select-menu).is-open .gh-categories-dropdown__menu {
+    background: var(--gh-surface-soft);
+    border: 1px solid var(--gh-border);
+    border-radius: 0.75rem;
+    box-shadow: var(--gh-shadow-sm);
+    margin-top: 0.35rem;
+    min-width: 0;
+    opacity: 1;
+    padding: 0.35rem;
+    transform: none;
+    visibility: visible;
+    width: 100%;
+  }
+
+  .gh-nav-dropdown__menu--products {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gh-nav-dropdown:not(.gh-categories-dropdown):not(.select-menu):not(.is-open):hover .gh-nav-dropdown__menu,
+  .gh-categories-dropdown:not(.select-menu):not(.is-open):hover .gh-categories-dropdown__menu {
+    display: none;
+  }
+
+  .gh-nav-dropdown--products:not(.is-open):hover .gh-nav-dropdown__flyout,
+  .gh-categories-dropdown:not(.is-open):hover .gh-nav-dropdown__flyout {
+    display: none;
+    pointer-events: none;
+  }
+
+  .gh-navbar__inner {
+    padding: 0.4rem 0.75rem;
+  }
+
+  .gh-navbar__logo {
+    height: 3rem;
+    width: 3rem;
+    max-width: 3rem;
+  }
+
+  .gh-categories-dropdown {
+    width: 100%;
+  }
+
+  .gh-categories-dropdown__trigger {
+    justify-content: center;
+    width: 100%;
+    padding: 0.42rem 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .gh-categories-dropdown__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gh-navbar__categories-slot .gh-nav-dropdown__flyout {
+    display: none;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    width: 100%;
+    z-index: 1300;
+  }
+
+  .gh-navbar__categories-slot .gh-categories-dropdown.is-open .gh-nav-dropdown__flyout {
+    display: block;
+    pointer-events: auto;
+  }
+
+  .gh-navbar__categories-slot .gh-categories-dropdown.is-open .gh-categories-dropdown__menu,
+  .gh-navbar__categories-slot .gh-categories-dropdown.is-open .gh-nav-dropdown__menu--products {
+    margin-top: 0;
+    min-width: 0;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    width: 100%;
+  }
+
+  .gh-navbar__login {
+    margin-left: 0;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.75rem;
+    text-align: center;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .gh-nav-dropdown--products .gh-nav-dropdown__trigger {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .gh-nav-dropdown--products.is-open .gh-nav-dropdown__trigger {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  .gh-categories-dropdown.is-open {
+    flex-wrap: wrap;
+  }
+
+  .gh-categories-dropdown.is-open .gh-nav-dropdown__flyout {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .gh-navbar__inner {
+    padding-inline: 0.625rem;
+  }
+}
+
+/* Prevent page body text color from bleeding into the dark header */
+body.explore-page .gh-navbar,
+body.explore-page .gh-navbar .gh-navbar__link,
+body.explore-page .gh-navbar .gh-nav-dropdown__trigger,
+body.explore-page .gh-navbar .gh-nav-dropdown__label,
+body.explore-page .gh-navbar .gh-categories-dropdown__label {
+  color: var(--gh-nav-text) !important;
+}
+
+body.explore-page .gh-navbar .gh-navbar__icon-btn {
+  color: var(--gh-nav-text-muted) !important;
+}
+
+body.explore-page .gh-navbar .gh-navbar__link:hover,
+body.explore-page .gh-navbar .gh-navbar__link:focus-visible,
+body.explore-page .gh-navbar .gh-navbar__link.is-active,
+body.explore-page .gh-navbar .gh-nav-dropdown__trigger:hover,
+body.explore-page .gh-navbar .gh-nav-dropdown__trigger:focus-visible,
+body.explore-page .gh-navbar .gh-navbar__icon-btn:hover,
+body.explore-page .gh-navbar .gh-navbar__icon-btn:focus-visible {
+  color: var(--gh-nav-text-hover) !important;
+}

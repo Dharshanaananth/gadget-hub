@@ -1,0 +1,296 @@
+﻿@import url('gadget-hub-theme.css');
+
+.gh-footer {
+  position: relative;
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  padding: clamp(3rem, 6vw, 4.5rem) 0 0;
+  overflow: hidden;
+  background: #0f172a;
+  border-top: 3px solid #4f6dff;
+  box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.12);
+}
+
+.gh-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(79, 109, 255, 0.12) 0%,
+    transparent 40%,
+    rgba(15, 23, 42, 0.5) 100%
+  );
+  z-index: 0;
+}
+
+.gh-footer__pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 0%, rgba(79, 109, 255, 0.2), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 88% 100%, rgba(110, 140, 255, 0.15), transparent 50%);
+  opacity: 0.9;
+  z-index: 0;
+}
+
+.gh-footer__inner {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+.gh-footer__grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1fr;
+  margin-bottom: 2.5rem;
+}
+
+.gh-footer__brand {
+  padding: 1.25rem 1.15rem;
+  border-radius: 1rem;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.gh-footer__logo-link {
+  display: inline-block;
+  line-height: 0;
+  margin-bottom: 1.15rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.gh-footer__logo {
+  display: block;
+  height: clamp(5.5rem, 11vw, 6.75rem);
+  width: clamp(5.5rem, 11vw, 6.75rem);
+  max-width: min(100%, 6.75rem);
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
+  border-radius: 0.65rem;
+}
+
+.gh-footer__quote {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+}
+
+.gh-footer__tagline {
+  margin: 0;
+  max-width: 24rem;
+  font-size: clamp(0.9rem, 1.6vw, 0.95rem);
+  line-height: 1.7;
+  color: rgba(248, 250, 252, 0.94);
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+}
+
+.gh-footer__heading {
+  margin: 0 0 1.15rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.gh-footer__links {
+  padding: 0.25rem 0;
+}
+
+.gh-footer__link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gh-footer__link-list a {
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.gh-footer__link-list a:hover,
+.gh-footer__link-list a:focus-visible {
+  color: #ffffff;
+  transform: translateX(4px);
+  outline: none;
+}
+
+.gh-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.gh-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gh-footer__social-link:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+}
+
+.gh-footer__social-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.gh-footer__social-link--linkedin:hover {
+  background: #0a66c2;
+}
+
+.gh-footer__social-link--github:hover {
+  background: #24292f;
+}
+
+.gh-footer__contact {
+  padding: 1.15rem 1rem;
+  border-radius: 1rem;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gh-footer__contact-note {
+  margin: 0;
+  max-width: 20rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.gh-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+}
+
+.gh-footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gh-footer__email:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+}
+
+.gh-footer__email svg {
+  flex-shrink: 0;
+  color: #b8c8ff;
+}
+
+.gh-footer__copyright {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  text-shadow: none;
+}
+
+/* Beat global theme heading/link overrides inside dark footer */
+body .gh-footer,
+body .gh-footer p,
+body .gh-footer li,
+body .gh-footer span {
+  color: #e2e8f0;
+}
+
+body .gh-footer :is(h1, h2, h3, h4, h5, h6),
+body .gh-footer .gh-footer__heading,
+body .gh-footer .gh-footer__quote {
+  color: #ffffff;
+}
+
+body .gh-footer .gh-footer__tagline {
+  color: #f1f5f9;
+}
+
+body .gh-footer .gh-footer__link-list a {
+  color: #f1f5f9;
+}
+
+body .gh-footer .gh-footer__link-list a:hover,
+body .gh-footer .gh-footer__link-list a:focus-visible {
+  color: #ffffff;
+}
+
+body .gh-footer .gh-footer__contact-note {
+  color: #e2e8f0;
+}
+
+body .gh-footer .gh-footer__email,
+body .gh-footer .gh-footer__email span {
+  color: #ffffff;
+}
+
+body .gh-footer .gh-footer__copyright {
+  color: #cbd5e1;
+}
+
+body .gh-footer .gh-footer__social-link {
+  color: #ffffff;
+}
+
+body .gh-footer .gh-footer__social-link svg {
+  fill: currentColor;
+}
+
+@media (min-width: 768px) {
+  .gh-footer__grid {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .gh-footer__bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+}

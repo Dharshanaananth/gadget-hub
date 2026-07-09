@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create Account — Gadget Hub</title>
+<link href="../css/auth.css?v=gh-logo-v3" rel="stylesheet"/>
+<link href="../css/gh-motion.css" rel="stylesheet"/>
+</head>
+<body class="gh-auth-page">
+<div class="gh-auth-split">
+  <aside class="gh-auth-hero gh-auth-hero--cover" style="--auth-hero-image: url('../asset/categories-clean/login%202.png')">
+    <div class="gh-auth-hero__mesh" aria-hidden="true"></div>
+    <div class="gh-auth-hero__content">
+      <h2 class="gh-auth-hero__title">Join <span>Gadget Hub</span></h2>
+      <p class="gh-auth-hero__lead">Create an account to save wishlists, track orders, and shop smarter.</p>
+    </div>
+  </aside>
+  <main class="gh-auth-panel">
+    <div class="gh-auth-card gh-auth-card--wide">
+      <div class="gh-auth-card__logo-link">
+        <img src="../asset/gadgets-hub-logo.png?v=gh-logo-v3" class="gh-auth-card__logo" alt="Gadgets Hub" width="1024" height="1024" decoding="async"/>
+      </div>
+      <h1 class="gh-auth-card__title">Create Account</h1>
+      <p class="gh-auth-card__subtitle">Fill in your details to get started</p>
+      <div id="auth-alert" class="gh-auth-alert" role="alert"></div>
+      <form id="signup-form" novalidate>
+        <div class="gh-auth-field">
+          <label class="gh-auth-label" for="name">Full Name</label>
+          <input class="gh-auth-input" type="text" id="name" required/>
+        </div>
+        <div class="gh-auth-field">
+          <label class="gh-auth-label" for="email">Email</label>
+          <input class="gh-auth-input" type="email" id="email" required/>
+        </div>
+        <div class="gh-auth-field">
+          <label class="gh-auth-label" for="phone">Phone</label>
+          <input class="gh-auth-input" type="tel" id="phone" maxlength="10"/>
+        </div>
+        <div class="gh-auth-field">
+          <label class="gh-auth-label" for="password">Password</label>
+          <input class="gh-auth-input" type="password" id="password" required/>
+        </div>
+        <div class="gh-auth-field">
+          <label class="gh-auth-label" for="confirm-password">Confirm Password</label>
+          <input class="gh-auth-input" type="password" id="confirm-password" required/>
+        </div>
+        <button type="submit" class="gh-auth-btn gh-auth-btn--primary" id="signup-btn">Create Account</button>
+      </form>
+      <div class="gh-auth-divider">or</div>
+      <button type="button" class="gh-auth-btn gh-auth-btn--google" id="google-btn">
+        <span class="gh-auth-btn__label">Continue with Google</span>
+      </button>
+      <p class="gh-auth-footer">Already have an account? <a href="./login.html">Sign In</a></p>
+    </div>
+  </main>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/google-auth-config.js?v=demo-google"></script>
+<script src="../js/google-auth.js?v=demo-google"></script>
+<script src="../js/auth.js"></script>
+<script>
+GhAuth.ready(function () {
+  if (GhAuth.redirectIfLoggedIn()) return;
+  var form = document.getElementById('signup-form');
+  var alertEl = document.getElementById('auth-alert');
+  GhGoogleAuth.bindButton(document.getElementById('google-btn'), {
+    redirectUrl: './home.html',
+    onSuccess: function () { window.location.href = './home.html'; },
+    onError: function (m) { GhAuth.showAlert(alertEl, m, 'error'); }
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var pw = document.getElementById('password').value;
+    var confirm = document.getElementById('confirm-password').value;
+    if (!name || !GhAuth.EMAIL_RE.test(email) || pw.length < 6 || pw !== confirm) {
+      GhAuth.showAlert(alertEl, 'Please check all fields and try again.', 'error');
+      return;
+    }
+    if (!Store.auth.register(name, email, pw, phone)) {
+      GhAuth.showAlert(alertEl, 'An account with this email already exists.', 'error');
+      return;
+    }
+    window.location.href = './home.html';
+  });
+});
+</script>
+</body>
+</html>
